@@ -21,12 +21,10 @@ const UserSchema = new mongoose.Schema({
     enum: ["user", "author", "admin"],
     default: "user",
   },
-  blogs: {
-    type: [{
-      mongoose.Schema.Types.ObjectId,
-      ref: "Blogs",
-    }]
-  }
+  blogs: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Blogs",
+  }]
 }, {
   timestamps: true,
 });
