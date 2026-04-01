@@ -1,34 +1,91 @@
 import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    unique: true,
-  },
   email: {
     type: String,
     required: true,
     unique: true,
+    index: true
   },
-  userId: {
+
+  name: {
+    type: String,
+    required: true
+  },
+  
+  username: {
+    type: String,
+    unique: true,
+    index: true,
+    required: true,
+  },
+
+  avatar: {
+    type: String
+  },
+  
+  cover: {
+    type: String,
+    default: "",
+  },
+
+  googleId: {
     type: String,
     required: true,
     unique: true,
+    index: true
   },
+
   role: {
     type: String,
-    enum: ["user", "author", "admin"],
-    default: "user",
+    enum: ["user", "admin", "editor"],
+    default: "user"
   },
-  blogs: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Blogs",
-  }]
-}, {
-  timestamps: true,
-});
 
-const Users = mongoose.models.Users || mongoose.model("Users", UserSchema);
+  bio: {
+    type: String,
+    maxlength: 300,
+    default: ""
+  },
 
-export default Users;
+  profession: {
+    type: String,
+    default: ""
+  },
+
+  location: {
+    type: String,
+    default: ""
+  },
+
+  website: {
+    type: String,
+    default: ""
+  },
+
+  lastLogin: {
+    type: Date,
+    default: Date.now
+  },
+
+  stories: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Stories"
+    }
+  ],
+
+  updates: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Updates"
+    }
+  ]
+
+}, { timestamps: true });
+
+const User =
+  mongoose.models.User ||
+  mongoose.model("User", UserSchema);
+
+export default User;

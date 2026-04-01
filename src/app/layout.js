@@ -3,6 +3,8 @@ import "./globals.css";
 import Footer from "@/components/layouts/Footer";
 import { ToastContainer } from 'react-toastify';
 import Header from "@/components/layouts/Header";
+import { Providers } from "./providers";
+import { UserProvider } from "@/contexts/UserContext";
 
 const outfit = Outfit({
   subsets: ["latin"], weight:["400", "500", "600", "700"]
@@ -18,6 +20,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${outfit.className}`}>
+        <Providers>
+        <UserProvider>
         <ToastContainer
           position="top-right"
           autoClose={2000}
@@ -30,10 +34,10 @@ export default function RootLayout({ children }) {
           pauseOnHover
           theme="dark"/>
         <Header/>
-        <div className='mt-[3.8rem]'>
         {children}
-        </div>
         <Footer/>
+        </UserProvider>
+        </Providers>
       </body>
     </html>
   );

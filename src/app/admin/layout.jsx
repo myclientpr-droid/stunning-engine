@@ -2,17 +2,20 @@ import Sidebar from "@/components/admin-components/Sidebar";
 import { assets } from "@/Assets/assets"
 import Image from 'next/image';
 import { ToastContainer } from 'react-toastify';
+import { auth } from "@/auth";
+import { ImCross } from "react-icons/im";
+import { redirect } from "next/navigation";
 
 
-export default function AdminLayout( { children }) {
+export default async function AdminLayout( { children }) {
+  
+  const session = await auth();
+  const { user } = session;
+  
   return <>
     <div className='flex'>
       <Sidebar />
       <div className='flex flex-col w-full'>
-        <div className='flex items-center justify-between w-full py-3 max-h-[60px] px-12 border-b border-black'>
-          <h3 className='font-medium'>Admin Panel</h3>
-          <Image src={assets.profile_icon} width={37} alt={assets.profile_icon} />
-        </div>
         <div className='h-screen overflow-y-auto scrollbar-hide'>
         <ToastContainer
           position="top-right"
